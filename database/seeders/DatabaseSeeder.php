@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +16,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        if (! app()->environment('local', 'testing')) {
+            return;
+        }
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        $accounts = [
+            'test@example.com' => ['name' => 'Test User', 'role' => 'user'],
+            'admin@example.com' => ['name' => 'Test Admin', 'role' => 'admin'],
+        ];
+
+        $roleIds = Role::query()->whereIn('name', ['user', 'admin'])->pluck('id', 'name');
+
+        User::unguarded(function () use ($accounts, $roleIds): void {
+            foreach ($accounts as $email => $attributes) {
+                User::query()->firstOrCreate(
+                    ['email' => $email],
+                    fn (): array => User::factory()->raw([
+                        'email' => $email,
+                        'name' => $attributes['name'],
+                        'role_id' => $roleIds[$attributes['role']],
+                    ]),
+                );
+            }
+        });
     }
 }

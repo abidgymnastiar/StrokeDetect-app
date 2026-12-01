@@ -1,5 +1,7 @@
 <?php
 
+use App\Models\User;
+
 test('registration screen can be rendered', function () {
     $response = $this->get('/register');
 
@@ -15,5 +17,6 @@ test('new users can register', function () {
     ]);
 
     $this->assertAuthenticated();
+    expect(User::where('email', 'test@example.com')->sole()->role->name)->toBe('user');
     $response->assertRedirect(route('dashboard', absolute: false));
 });
