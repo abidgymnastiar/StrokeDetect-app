@@ -1,17 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="text-xl font-semibold leading-tight text-gray-800 dark:text-gray-200">
-            Dashboard Admin
-        </h2>
+        <h1 class="text-2xl font-bold tracking-tight">Dashboard Admin</h1>
     </x-slot>
 
-    <div class="py-12">
-        <div class="mx-auto max-w-7xl sm:px-6 lg:px-8">
-            <div class="overflow-hidden bg-white shadow-sm sm:rounded-lg dark:bg-gray-800">
-                <p class="p-6 text-gray-900 dark:text-gray-100">
-                    Selamat datang, {{ auth()->user()->name }}.
-                </p>
-            </div>
-        </div>
-    </div>
+    <section class="rounded-xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-zinc-800 dark:bg-zinc-900">
+        <h2 class="text-lg font-semibold">Selamat datang, {{ auth()->user()->name }}.</h2>
+        <a href="{{ route('admin.users.index') }}" class="mt-4 inline-flex items-center gap-2 font-semibold text-blue-700 hover:underline dark:text-blue-400">
+            Kelola pengguna <x-icon name="arrow-right" class="size-4" />
+        </a>
+    </section>
 </x-app-layout>
