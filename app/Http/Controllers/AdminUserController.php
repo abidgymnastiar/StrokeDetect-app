@@ -26,7 +26,7 @@ class AdminUserController extends Controller
             ->paginate(15)
             ->appends(['q' => $search]);
 
-        return view('admin.users', compact('users', 'search'));
+        return view('admin.app.user-management.index', compact('users', 'search'));
     }
 
     public function create(Request $request): View
@@ -45,14 +45,14 @@ class AdminUserController extends Controller
     {
         abort_unless($user->role?->name === 'user', 404);
 
-        return view('admin.user-form', ['user' => $user, 'readOnly' => true]);
+        return view('admin.app.user-management.form', ['user' => $user, 'readOnly' => true]);
     }
 
     public function edit(User $user): View
     {
         abort_unless($user->role?->name === 'user', 404);
 
-        return view('admin.user-form', ['user' => $user]);
+        return view('admin.app.user-management.form', ['user' => $user]);
     }
 
     public function update(AdminUserRequest $request, User $user): RedirectResponse

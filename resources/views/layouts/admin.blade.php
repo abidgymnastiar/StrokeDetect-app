@@ -10,7 +10,7 @@
             ],
             'App' => [
                 ['label' => 'User Management', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
-                ['label' => 'Prediction History', 'icon' => 'activity'],
+                ['label' => 'Prediction History', 'icon' => 'activity', 'route' => 'admin.predictions.index'],
                 ['label' => 'Reports', 'icon' => 'file-text'],
             ],
             'Model Management' => [

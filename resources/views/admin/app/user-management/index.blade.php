@@ -16,15 +16,15 @@
         </p>
     @endif
 
-    <section class="overflow-hidden rounded-lg bg-white shadow-sm ring-1 ring-zinc-200/60 dark:ring-zinc-800 dark:bg-zinc-900" aria-labelledby="users-heading" x-data>
-        <div class="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5">
-            <h2 id="users-heading" class="text-base font-bold">Users List</h2>
+    <x-tables.data-table heading="Users List" labelled-by="users-heading" x-data>
+        <x-slot:actions>
             <a href="{{ route('admin.users.create', $search !== '' ? ['q' => $search] : []) }}"
                 aria-haspopup="dialog" @click.prevent="$refs.createUserDialog.showModal()" class="inline-flex items-center gap-3 rounded bg-blue-600 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500">
                 <x-icon name="plus" class="size-4" /> Add user
             </a>
-        </div>
+        </x-slot:actions>
 
+        <x-slot:toolbar>
         <form method="GET" action="{{ route('admin.users.index') }}" role="search"
             class="flex flex-wrap items-center gap-2 border-y border-zinc-200 px-4 py-3 sm:px-5 dark:border-zinc-800">
             <x-input-label for="user-search" value="Cari pengguna" class="sr-only" />
@@ -40,8 +40,8 @@
                 <a href="{{ route('admin.users.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Reset</a>
             @endif
         </form>
+        </x-slot:toolbar>
 
-        <div class="overflow-x-auto px-4 pb-5 sm:px-5">
             <table class="w-full min-w-[42rem] text-left text-sm">
                 <thead class="border-b border-zinc-200 font-semibold text-zinc-500 dark:border-zinc-800 dark:text-zinc-300">
                     <tr>
@@ -84,12 +84,13 @@
                     @endforelse
                 </tbody>
             </table>
-        </div>
 
-        <div class="flex flex-col gap-3 border-t border-zinc-200 px-4 py-4 text-sm text-zinc-500 sm:px-5 dark:border-zinc-800 dark:text-zinc-300">
+        <x-slot:footer>
+        <div class="flex flex-col gap-3 text-sm text-zinc-500 dark:text-zinc-300">
             <p>Menampilkan <strong>{{ $users->count() }}</strong> dari <strong>{{ $users->total() }}</strong> pengguna</p>
             {{ $users->links('pagination::simple-tailwind') }}
         </div>
-        @include('admin.create-user-modal', ['showCreateUser' => request()->routeIs('admin.users.create') || $errors->createUser->any()])
-    </section>
+        </x-slot:footer>
+        @include('admin.app.user-management.create-user-modal', ['showCreateUser' => request()->routeIs('admin.users.create') || $errors->createUser->any()])
+    </x-tables.data-table>
 </x-app-layout>
