@@ -66,8 +66,8 @@
                             <td class="whitespace-nowrap px-4 py-3 text-zinc-600 dark:text-zinc-300">{{ $user->created_at?->locale('id')->translatedFormat('d M Y') ?? '—' }}</td>
                             <td class="px-4 py-3 sm:px-5">
                                 <div class="flex items-center justify-end gap-1">
-                                    <a href="{{ route('admin.users.show', $user) }}" aria-label="Lihat {{ $user->name }}" class="grid size-8 place-items-center rounded bg-zinc-200/80 text-zinc-600 hover:bg-blue-50 hover:text-blue-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500" title="Lihat"><x-icon name="eye" class="size-4" /></a>
-                                    <a href="{{ route('admin.users.edit', $user) }}" aria-label="Ubah {{ $user->name }}" class="grid size-8 place-items-center rounded bg-zinc-200/80 text-zinc-600 hover:bg-blue-50 hover:text-blue-700 dark:bg-blue-600 dark:text-white dark:hover:bg-blue-500" title="Ubah"><x-icon name="square-pen" class="size-4" /></a>
+                                    <x-buttons.icon-link :href="route('admin.users.show', $user)" icon="eye" :label="'Lihat '.$user->name" />
+                                    <x-buttons.icon-link :href="route('admin.users.edit', $user)" icon="square-pen" :label="'Ubah '.$user->name" />
                                     <form method="POST" action="{{ route('admin.users.destroy', $user) }}" x-data
                                         @submit="if (!window.confirm('Hapus pengguna ini?')) $event.preventDefault()">
                                         @csrf

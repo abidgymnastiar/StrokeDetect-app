@@ -19,6 +19,12 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
+    $reports = [
+        'RPT-2026-001' => ['id' => 'RPT-2026-001', 'title' => 'Ringkasan Prediksi Stroke', 'period' => 'Juni 2026', 'summary' => '12 prediksi tercatat: 5 risiko rendah, 4 risiko sedang, dan 3 risiko tinggi.', 'created_at' => '2026-06-30'],
+        'RPT-2026-002' => ['id' => 'RPT-2026-002', 'title' => 'Distribusi Tingkat Risiko', 'period' => 'Mei 2026', 'summary' => 'Dari 18 prediksi, 8 risiko rendah, 6 risiko sedang, dan 4 risiko tinggi.', 'created_at' => '2026-06-01'],
+        'RPT-2026-003' => ['id' => 'RPT-2026-003', 'title' => 'Evaluasi Model C4.5', 'period' => 'Kuartal II 2026', 'summary' => 'Akurasi model pada data evaluasi dummy adalah 87,5 persen.', 'created_at' => '2026-06-30'],
+    ];
+
     Route::view('/dashboard', 'admin.overview.dashboard')->name('dashboard');
     Route::get('/predictions', function (Request $request) {
         $predictions = collect([
@@ -34,6 +40,21 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:acc
 
         return view('admin.app.prediction-history.index', compact('predictions', 'search'));
     })->name('predictions.index');
+    Route::get('/reports', function (Request $request) use ($reports) {
+        $search = $request->string('q', strict: true)->trim()->limit(255, '')->toString();
+        $filteredReports = collect($reports);
+
+        if ($search !== '') {
+            $filteredReports = $filteredReports->filter(fn (array $report): bool => str_contains(strtolower(implode(' ', [$report['id'], $report['title'], $report['period']])), strtolower($search)))->values();
+        }
+
+        return view('admin.app.reports.index', ['reports' => $filteredReports, 'search' => $search]);
+    })->name('reports.index');
+    Route::get('/reports/{report}', function (string $report) use ($reports) {
+        abort_unless(isset($reports[$report]), 404);
+
+        return view('admin.app.reports.show', ['report' => $reports[$report]]);
+    })->name('reports.show');
     Route::resource('users', AdminUserController::class);
 });
 

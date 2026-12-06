@@ -11,7 +11,7 @@
             'App' => [
                 ['label' => 'User Management', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
                 ['label' => 'Prediction History', 'icon' => 'activity', 'route' => 'admin.predictions.index'],
-                ['label' => 'Reports', 'icon' => 'file-text'],
+                ['label' => 'Reports', 'icon' => 'file-text', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*'],
             ],
             'Model Management' => [
                 ['label' => 'C4.5 Model', 'icon' => 'git-branch'],
