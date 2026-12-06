@@ -27,7 +27,7 @@
         <a href="{{ route('admin.dashboard') }}" aria-label="StrokeDetect" class="flex h-[70px] shrink-0 items-center px-6 lg:group-data-[admin-sidebar-collapsed=true]/admin-sidebar:justify-center lg:group-data-[admin-sidebar-collapsed=true]/admin-sidebar:px-0">
             <img src="{{ asset('image/logo/logo.png') }}" alt="" width="116" height="45"
                 class="h-auto w-[116px] rounded lg:group-data-[admin-sidebar-collapsed=true]/admin-sidebar:hidden dark:bg-white dark:px-1">
-            <img src="{{ asset('image/logo/logo-1.png') }}" alt="" width="28" height="28"
+            <img src="{{ asset('image/logo/strokedetect-icon.png') }}" alt="" width="28" height="28"
                 class="hidden size-7 object-contain lg:group-data-[admin-sidebar-collapsed=true]/admin-sidebar:block">
         </a>
 
