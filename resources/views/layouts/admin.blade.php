@@ -6,18 +6,15 @@
     @php
         $menu = [
             'Overview' => [
-                ['label' => 'Dashboards', 'icon' => 'monitor-dot', 'route' => 'admin.dashboard'],
+                ['label' => 'Dashboard', 'icon' => 'monitor-dot', 'route' => 'admin.dashboard'],
+            ],
+            'App' => [
+                ['label' => 'User Management', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
+                ['label' => 'Prediction History', 'icon' => 'activity'],
                 ['label' => 'Reports', 'icon' => 'file-text'],
             ],
-            'Apps' => [
-                ['label' => 'Users', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
-                ['label' => 'Detection Results', 'icon' => 'activity'],
+            'Model Management' => [
                 ['label' => 'C4.5 Model', 'icon' => 'git-branch'],
-                ['label' => 'HR Management', 'icon' => 'circuit-board', 'submenu' => true],
-                ['label' => 'Invoice', 'icon' => 'file-text', 'submenu' => true],
-            ],
-            'Extra' => [
-                ['label' => 'Pages', 'icon' => 'package', 'submenu' => true],
             ],
         ];
     @endphp
