@@ -1,4 +1,11 @@
 <!DOCTYPE html>
+@php
+    $isRegisterPage = request()->routeIs('register');
+    $authIllustration = $isRegisterPage ? 'image/global/register.png' : 'image/global/login.png';
+    $authHeading = $isRegisterPage ? 'Create Account' : 'Welcome Back!';
+    $authSubtitle = $isRegisterPage ? 'Create an account to get started.' : 'Sign in to continue to StrokeDetect.';
+@endphp
+<!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>
         <meta charset="utf-8">
@@ -6,7 +13,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="icon" type="image/png" href="{{ asset('image/logo/strokedetect-icon.png') }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ $authHeading }} · StrokeDetect</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
@@ -15,17 +22,39 @@
         <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-gray-900 antialiased">
-        <div class="min-h-screen flex flex-col sm:justify-center items-center pt-6 sm:pt-0 bg-gray-100 dark:bg-gray-900">
-            <div>
-                <a href="/">
-                    <x-application-logo class="w-20 h-20 fill-current text-gray-500" />
-                </a>
-            </div>
+    <body class="min-h-screen bg-[#eaf3ff] font-sans text-slate-900 antialiased">
+        <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-6 sm:px-6 lg:py-10">
+            <div aria-hidden="true" class="pointer-events-none absolute -left-32 -top-36 size-[28rem] rounded-full bg-blue-200/40 blur-3xl"></div>
+            <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 -right-24 size-[32rem] rounded-full bg-sky-200/50 blur-3xl"></div>
 
-            <div class="w-full sm:max-w-md mt-6 px-6 py-4 bg-white dark:bg-gray-800 shadow-md overflow-hidden sm:rounded-lg">
-                {{ $slot }}
+            <div class="relative grid w-full max-w-6xl overflow-hidden rounded-3xl border border-white/80 bg-white/70 shadow-2xl backdrop-blur lg:min-h-[42rem] lg:grid-cols-2">
+                <section class="relative hidden items-center justify-center overflow-hidden bg-gradient-to-br from-[#e5f1ff] via-[#f3f8ff] to-[#dcecff] p-8 lg:flex" aria-label="Ilustrasi StrokeDetect">
+                    <div aria-hidden="true" class="absolute -left-20 -top-24 size-72 rounded-full border-[50px] border-white/30"></div>
+                    <div aria-hidden="true" class="absolute -bottom-36 -left-20 size-80 rounded-full border-[55px] border-blue-200/20"></div>
+                    <img src="{{ asset($authIllustration) }}" alt="" width="1024" height="1024" class="relative z-10 max-h-[590px] w-full max-w-[560px] object-contain drop-shadow-[0_24px_35px_rgba(37,99,235,0.14)]">
+                </section>
+
+                <section class="flex items-center justify-center bg-white px-6 py-9 sm:px-10 sm:py-12 lg:px-12 xl:px-16" aria-labelledby="auth-heading">
+                    <div class="w-full max-w-md">
+                        <a href="{{ route('public.home') }}" class="mb-8 flex justify-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-600">
+                            <img src="{{ asset('image/logo/logo.png') }}" alt="StrokeDetect" width="420" height="162" class="h-auto w-52 sm:w-60">
+                        </a>
+                        <div class="mb-7 text-center">
+                            <h1 id="auth-heading" class="text-3xl font-bold tracking-tight text-slate-900">{{ $authHeading }}</h1>
+                            <p class="mt-2 text-sm text-slate-500">{{ $authSubtitle }}</p>
+                        </div>
+                        {{ $slot }}
+                        <p class="mt-7 text-center text-sm text-slate-500">
+                            {{ $isRegisterPage ? 'Already have an account?' : "Don't have an account?" }}
+                            @if ($isRegisterPage)
+                                <a href="{{ route('login') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Log in</a>
+                            @else
+                                <a href="{{ route('register') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Register</a>
+                            @endif
+                        </p>
+                    </div>
+                </section>
             </div>
-        </div>
+        </main>
     </body>
 </html>
