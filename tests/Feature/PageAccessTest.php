@@ -44,6 +44,8 @@ test('history displays labelled sample predictions without database queries', fu
     $this->get(route('user.history'))
         ->assertOk()
         ->assertSeeText('Data contoh untuk pratinjau riwayat.')
+        ->assertSeeText('33,3% dari total')
+        ->assertSeeText('66,7% dari total')
         ->assertSeeText('Menampilkan 1–5 dari 12 data')
         ->assertSeeTextInOrder(['CON-003', 'Tidak Berisiko', 'CON-002', 'Berisiko', 'CON-001', 'Tidak Berisiko']);
 });

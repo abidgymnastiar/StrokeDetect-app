@@ -5,9 +5,9 @@
 @section('content')
     @php
         $statistics = [
-            ['Total Prediksi', $total, 'clipboard-plus', 'bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300'],
-            ['Berisiko', $atRisk, 'triangle-alert', 'bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300'],
-            ['Tidak Berisiko', $total - $atRisk, 'shield-check', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'],
+            ['Total Prediksi', $total, 'clipboard-plus', 'bg-blue-100 text-blue-600 dark:bg-blue-950 dark:text-blue-300', 'text-blue-600 dark:text-blue-400', 'bg-blue-100 dark:bg-blue-950'],
+            ['Berisiko', $atRisk, 'heart-pulse', 'bg-red-100 text-red-600 dark:bg-red-950 dark:text-red-300', 'text-red-600 dark:text-red-400', 'bg-red-100 dark:bg-red-950'],
+            ['Tidak Berisiko', $total - $atRisk, 'shield-check', 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300', 'text-emerald-700 dark:text-emerald-400', 'bg-emerald-100 dark:bg-emerald-950'],
         ];
     @endphp
 
@@ -16,16 +16,48 @@
             Tinjau hasil prediksi dan lihat detail setiap pemeriksaan.
         </x-prediction-page-heading>
 
-        <dl aria-label="Ringkasan hasil prediksi" class="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
-            @foreach ($statistics as [$label, $count, $icon, $color])
-                <div class="flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white p-4 shadow-sm sm:p-5 dark:border-slate-700 dark:bg-slate-900">
-                    <span class="grid size-11 shrink-0 place-items-center rounded-full {{ $color }}">
-                        <x-icon :name="$icon" class="size-5" />
-                    </span>
-                    <div>
-                        <dt class="text-sm font-semibold">{{ $label }}</dt>
-                        <dd class="text-2xl font-bold tabular-nums">{{ $count }}</dd>
-                    </div>
+        <dl aria-label="Ringkasan hasil prediksi" class="grid grid-cols-1 gap-3 md:grid-cols-3 md:gap-4">
+            @foreach ($statistics as [$label, $count, $icon, $iconColor, $accentColor, $trackColor])
+                @php
+                    $isTotal = $loop->first;
+                    $share = round(100 * $count / max(1, $total), 1);
+                    $categoryUrl = route('user.history', $isTotal ? [] : ['q' => $label]).'#daftar-riwayat';
+                @endphp
+                <div class="relative flex min-w-0 flex-col gap-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-4 pb-5 shadow-sm transition-shadow hover:shadow-md lg:p-6 lg:pb-7 dark:border-slate-700 dark:bg-slate-900">
+                    <dt class="flex items-center gap-3 text-sm font-semibold text-slate-600 lg:text-lg dark:text-slate-300">
+                        <a href="{{ $categoryUrl }}" aria-label="Tampilkan riwayat {{ $isTotal ? 'semua prediksi' : $label }}"
+                            class="absolute inset-0 rounded-2xl focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-600"></a>
+                        <span class="grid size-11 shrink-0 place-items-center rounded-xl {{ $iconColor }}">
+                            <x-icon :name="$icon" class="size-6" />
+                        </span>
+                        {{ $label }}
+                    </dt>
+                    <dd class="flex items-center justify-between gap-2">
+                        <div>
+                            <span class="block text-3xl font-bold tabular-nums text-slate-900 lg:text-4xl dark:text-white">{{ $count }}</span>
+                            <span class="mt-1 block text-xs lg:text-base {{ $accentColor }}">
+                                {{ $isTotal ? 'Pemeriksaan' : number_format($share, 1, ',', '.').'% dari total' }}
+                            </span>
+                        </div>
+                        @if ($isTotal)
+                            <span aria-hidden="true" class="grid size-20 shrink-0 place-items-center rounded-full bg-blue-50 lg:size-24 dark:bg-blue-950/50 {{ $accentColor }}">
+                                <x-icon name="clipboard-pulse" class="size-14 lg:size-16" />
+                            </span>
+                        @else
+                            <svg aria-hidden="true" viewBox="0 0 100 100" fill="none" class="size-20 shrink-0 lg:size-24 {{ $accentColor }}">
+                                <circle cx="50" cy="50" r="50" fill="currentColor" opacity="0.07" />
+                                <circle cx="50" cy="50" r="37" stroke="currentColor" stroke-width="9" opacity="0.12" />
+                                @if ($count)
+                                    <circle cx="50" cy="50" r="37" stroke="currentColor" stroke-width="9" stroke-linecap="round"
+                                        pathLength="100" stroke-dasharray="{{ $share }} 100" transform="rotate(-90 50 50)" />
+                                @endif
+                                <text x="50" y="50" text-anchor="middle" dominant-baseline="central" fill="currentColor" class="text-xl font-bold tabular-nums">{{ number_format($share, 0, ',', '.') }}%</text>
+                            </svg>
+                        @endif
+                    </dd>
+                    <dd aria-hidden="true" class="absolute inset-x-0 bottom-0 h-1.5 {{ $trackColor }} {{ $accentColor }}">
+                        <span class="block h-full rounded-r-full bg-current" style="width: {{ $isTotal ? 100 : $share }}%"></span>
+                    </dd>
                 </div>
             @endforeach
         </dl>

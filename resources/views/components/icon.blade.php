@@ -57,6 +57,11 @@ SOFTWARE.
             <rect x="8" y="2" width="8" height="4" rx="1" />
             <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2m-4 6v8m-4-4h8" />
             @break
+        @case('clipboard-pulse')
+            <rect x="8" y="2" width="8" height="4" rx="1" />
+            <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2M7 13h2.5l1.5-3 2 6 1.5-3H17" />
+            <path d="M9 18.5h6" opacity="0.35" />
+            @break
         @case('history')
             <path d="M3 3v5h5m-5 4a9 9 0 1 0 2-5m7 0v5l3 2" />
             @break
