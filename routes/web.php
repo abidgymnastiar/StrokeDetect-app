@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminUserController;
+use App\Http\Controllers\PredictionHistoryController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
@@ -20,7 +21,7 @@ Route::get('/dashboard', function () {
 
 Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
     Route::view('/prediction', 'user.prediction')->name('prediction');
-    Route::view('/history', 'user.history')->name('history');
+    Route::get('/history', PredictionHistoryController::class)->name('history');
 });
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {

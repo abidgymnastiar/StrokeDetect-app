@@ -33,8 +33,43 @@ test('signed in users can open the protected menus', function (string $routeName
         ->assertSeeText($heading);
 })->with([
     'prediction' => ['user.prediction', 'Cek Risiko Stroke Anda Sekarang'],
-    'history' => ['user.history', 'Belum ada riwayat prediksi'],
+    'history' => ['user.history', 'Riwayat Prediksi'],
 ]);
+
+test('history displays labelled sample predictions without database queries', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->expectsDatabaseQueryCount(0);
+
+    $this->get(route('user.history'))
+        ->assertOk()
+        ->assertSeeText('Data contoh untuk pratinjau riwayat.')
+        ->assertSeeText('Menampilkan 1–5 dari 12 data')
+        ->assertSeeTextInOrder(['CON-003', 'Tidak Berisiko', 'CON-002', 'Berisiko', 'CON-001', 'Tidak Berisiko']);
+});
+
+test('history filters samples by month and exact risk category', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('user.history', ['month' => '2026-05', 'q' => 'Berisiko']))
+        ->assertOk()
+        ->assertSeeTextInOrder(['CON-007', 'CON-010'])
+        ->assertDontSeeText(['CON-002', 'CON-006']);
+
+    $this->get(route('user.history', ['q' => 'tidak ditemukan']))
+        ->assertOk()
+        ->assertSeeText('Tidak ada riwayat yang cocok');
+});
+
+test('history opens the selected detail on its page', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('user.history', ['page' => 2, 'detail' => 'CON-007']))
+        ->assertOk()
+        ->assertSeeText('Menampilkan 6–10 dari 12 data')
+        ->assertSeeTextInOrder(['Detail Hasil Prediksi', 'Berisiko', 'CON-007', '67 tahun', 'Penyakit jantung'])
+        ->assertDontSeeText('CON-003');
+});
 
 test('the prediction form follows the spreadsheet column order', function () {
     $this->actingAs(User::factory()->create());
