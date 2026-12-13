@@ -5,32 +5,27 @@
 @section('content')
     @php
         $riskFactors = [
-            ['age', 'Usia (Tahun)', 'calendar-days', 'number', '45', null, 'Masukkan usia Anda dalam tahun'],
-            ['gender', 'Jenis Kelamin', 'user-round', 'select'],
-            ['systolic-pressure', 'Hipertensi', 'heart-pulse', 'number', '120', 'mmHg', 'Masukkan tekanan darah sistolik Anda (mmHg)'],
-            ['fasting-blood-sugar', 'Diabetes Melitus', 'droplet', 'number', '110', 'mg/dL', 'Masukkan kadar gula darah puasa Anda (mg/dL)'],
-            ['heart-disease', 'Penyakit Jantung', 'heart', 'radio'],
-            ['total-cholesterol', 'Kolesterol Tinggi', 'gauge', 'number', '200', 'mg/dL', 'Masukkan kadar kolesterol total Anda (mg/dL)'],
-            ['smoking', 'Merokok', 'cigarette', 'radio'],
-            ['obesity', 'Obesitas', 'scale', 'radio'],
-            ['family-history', 'Riwayat Stroke Keluarga', 'users-round', 'radio'],
+            ['age', 'Usia', 'calendar-days', 'number'],
+            ['gender', 'Jenis kelamin', 'user-round', 'select'],
+            ['hypertension', 'Hipertensi', 'heart-pulse', 'radio'],
+            ['diabetes-mellitus', 'Diabetes melitus', 'droplet', 'radio'],
+            ['dyslipidemia', 'Dislipidemia', 'gauge', 'radio'],
+            ['medical-history', 'Riwayat penyakit dahulu', 'history', 'radio'],
+            ['heart-disease', 'Penyakit jantung', 'heart', 'radio'],
+            ['family-history', 'Riwayat keluarga', 'users-round', 'radio'],
         ];
 
         $symptoms = [
-            'Tidak ada gejala',
-            'Wajah mencong mendadak',
-            'Lemah pada satu sisi tubuh',
-            'Bicara pelo mendadak',
-            'Kebas pada satu sisi tubuh',
-            'Penglihatan kabur mendadak',
-            'Sakit kepala hebat mendadak',
-            'Gangguan keseimbangan',
+            'dizziness' => 'Pusing',
+            'paralysis' => 'Kelumpuhan',
+            'weakness' => 'Lemas',
+            'speech-disturbance' => 'Gangguan bicara',
+            'decreased-consciousness' => 'Penurunan kesadaran',
         ];
 
         $riskCategories = [
-            ['Risiko Rendah', 'Kemungkinan stroke rendah. Tetap jaga pola hidup sehat.', 'bg-green-500', 'text-green-700 dark:text-green-400'],
-            ['Risiko Sedang', 'Perlu waspada. Perbaiki pola hidup dan lakukan pemeriksaan rutin.', 'bg-amber-500', 'text-amber-700 dark:text-amber-400'],
-            ['Risiko Tinggi', 'Segera konsultasikan kondisi Anda ke tenaga medis.', 'bg-orange-500', 'text-orange-700 dark:text-orange-400'],
+            ['Berisiko', 'Diskusikan hasil prediksi ini dengan tenaga kesehatan.', 'bg-red-500', 'text-red-700 dark:text-red-400'],
+            ['Tidak Berisiko', 'Tetap jaga pola hidup sehat dan periksa kesehatan secara berkala.', 'bg-emerald-500', 'text-emerald-700 dark:text-emerald-400'],
         ];
 
         $card = 'rounded-2xl border border-zinc-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900';
@@ -61,9 +56,7 @@
 
                 <div class="px-4 pb-6 sm:px-6">
                     <div class="divide-y divide-zinc-200 dark:divide-slate-700">
-                        @foreach ($riskFactors as $factor)
-                            @php([$id, $label, $icon, $type] = $factor)
-
+                        @foreach ($riskFactors as [$id, $label, $icon, $type])
                             <div class="grid items-center gap-2 py-4 text-sm sm:grid-cols-[minmax(0,38fr)_minmax(0,62fr)] sm:gap-3">
                                 <div class="flex items-center gap-3 font-medium">
                                     <span class="{{ $iconTile }} size-9 rounded-lg">
@@ -78,38 +71,21 @@
 
                                 @switch($type)
                                     @case('number')
-                                        @php([, , , , $example, $unit, $hint] = $factor)
                                         <div class="flex flex-col gap-1">
-                                            <div class="relative">
-                                                <input id="{{ $id }}" type="number" inputmode="{{ $unit ? 'decimal' : 'numeric' }}" min="0" step="{{ $unit ? 'any' : '1' }}"
-                                                    placeholder="Contoh: {{ $example }}" aria-describedby="{{ $id }}-hint"
-                                                    class="{{ $control }} {{ $unit ? 'pr-16' : '' }}">
-                                                @if ($unit)
-                                                    <span aria-hidden="true" class="pointer-events-none absolute inset-y-px right-px grid w-[3.75rem] place-items-center rounded-r border-l border-zinc-200 bg-white text-xs text-zinc-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
-                                                        {{ $unit }}
-                                                    </span>
-                                                @endif
-                                            </div>
-                                            <p id="{{ $id }}-hint" class="text-xs leading-[18px] text-zinc-500 dark:text-slate-400">{{ $hint }}</p>
+                                            <input id="{{ $id }}" name="{{ $id }}" type="number" inputmode="numeric" min="0" step="1"
+                                                placeholder="Contoh: 68" aria-describedby="{{ $id }}-hint" class="{{ $control }}">
+                                            <p id="{{ $id }}-hint" class="text-xs leading-[18px] text-zinc-500 dark:text-slate-400">Masukkan usia Anda dalam tahun.</p>
                                         </div>
                                         @break
                                     @case('select')
-                                        <select id="{{ $id }}" class="{{ $control }}">
+                                        <select id="{{ $id }}" name="{{ $id }}" class="{{ $control }}">
                                             <option value="" selected>Pilih jenis kelamin</option>
-                                            <option value="male">Laki-laki</option>
-                                            <option value="female">Perempuan</option>
+                                            <option value="Laki-laki">Laki-laki</option>
+                                            <option value="Perempuan">Perempuan</option>
                                         </select>
                                         @break
                                     @case('radio')
-                                        <div role="radiogroup" aria-labelledby="{{ $id }}-label" class="flex items-center gap-6 text-zinc-700 dark:text-slate-200">
-                                            @foreach (['yes' => 'Ya', 'no' => 'Tidak'] as $value => $option)
-                                                <label class="inline-flex min-h-9 cursor-pointer items-center gap-2">
-                                                    <input type="radio" name="{{ $id }}" value="{{ $value }}"
-                                                        class="size-[18px] border-zinc-300 text-blue-600 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-950 dark:checked:bg-blue-600 dark:focus:ring-offset-slate-900">
-                                                    {{ $option }}
-                                                </label>
-                                            @endforeach
-                                        </div>
+                                        <x-yes-no-input :name="$id" aria-labelledby="{{ $id }}-label" />
                                         @break
                                 @endswitch
                             </div>
@@ -123,20 +99,15 @@
                             </span>
                             <div>
                                 <h3 id="symptoms-title" class="text-sm font-semibold">Gejala yang Anda Rasakan Saat Ini</h3>
-                                <p class="text-xs text-zinc-500 dark:text-slate-300">Pilih gejala yang Anda alami dalam beberapa waktu terakhir.</p>
+                                <p class="text-xs text-zinc-500 dark:text-slate-300">Pilih Ya atau Tidak untuk setiap gejala.</p>
                             </div>
                         </header>
 
-                        <div class="grid gap-4 sm:grid-cols-2">
-                            @foreach (['symptom-1' => 'Gejala 1', 'symptom-2' => 'Gejala 2'] as $id => $label)
-                                <div class="flex flex-col gap-1.5">
-                                    <label for="{{ $id }}" class="text-sm font-medium">{{ $label }}</label>
-                                    <select id="{{ $id }}" class="{{ $control }}">
-                                        <option value="" selected>Pilih gejala</option>
-                                        @foreach ($symptoms as $symptom)
-                                            <option>{{ $symptom }}</option>
-                                        @endforeach
-                                    </select>
+                        <div class="divide-y divide-zinc-200 dark:divide-slate-700">
+                            @foreach ($symptoms as $id => $label)
+                                <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 py-1.5 text-sm sm:grid-cols-[minmax(0,38fr)_minmax(0,62fr)]">
+                                    <span id="{{ $id }}-label" class="font-medium">{{ $label }}</span>
+                                    <x-yes-no-input :name="$id" aria-labelledby="{{ $id }}-label" />
                                 </div>
                             @endforeach
                         </div>
@@ -180,7 +151,7 @@
                     </header>
                     <ul class="flex flex-col gap-3">
                         @foreach ($riskCategories as [$label, $description, $dotColor, $textColor])
-                            <li class="flex gap-3">
+                            <li class="flex items-start gap-3">
                                 <span aria-hidden="true" class="mt-1.5 size-2.5 shrink-0 rounded-full {{ $dotColor }}"></span>
                                 <div>
                                     <h3 class="text-sm font-semibold {{ $textColor }}">{{ $label }}</h3>

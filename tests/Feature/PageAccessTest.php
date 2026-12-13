@@ -36,6 +36,39 @@ test('signed in users can open the protected menus', function (string $routeName
     'history' => ['user.history', 'Belum ada riwayat prediksi'],
 ]);
 
+test('the prediction form follows the spreadsheet column order', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('user.prediction'))
+        ->assertOk()
+        ->assertSeeTextInOrder([
+            'Usia',
+            'Jenis kelamin',
+            'Hipertensi',
+            'Diabetes melitus',
+            'Dislipidemia',
+            'Riwayat penyakit dahulu',
+            'Penyakit jantung',
+            'Riwayat keluarga',
+            'Pusing',
+            'Kelumpuhan',
+            'Lemas',
+            'Gangguan bicara',
+            'Penurunan kesadaran',
+        ])
+        ->assertSee('name="dyslipidemia" value="Ya"', false)
+        ->assertSee('name="dyslipidemia" value="Tidak"', false);
+});
+
+test('the prediction page shows the two risk categories', function () {
+    $this->actingAs(User::factory()->create());
+
+    $this->get(route('user.prediction'))
+        ->assertOk()
+        ->assertSeeTextInOrder(['Kategori Risiko', 'Berisiko', 'Tidak Berisiko'])
+        ->assertDontSeeText(['Risiko Rendah', 'Risiko Sedang', 'Risiko Tinggi']);
+});
+
 test('users are directed to the homepage and are denied access to the admin dashboard', function () {
     $this->actingAs(User::factory()->create());
 
@@ -51,3 +84,15 @@ test('admins are directed to their dashboard', function () {
     $this->get(route('dashboard'))->assertRedirect(route('admin.dashboard'));
     $this->get(route('admin.dashboard'))->assertOk()->assertViewIs('admin.overview.dashboard');
 });
+
+test('admins can filter prediction history by the exact risk category', function (string $category, string $matchingPatient, string $otherPatient) {
+    $admin = User::factory()->for(Role::where('name', 'admin')->sole())->create();
+
+    $this->actingAs($admin)->get(route('admin.predictions.index', ['q' => $category]))
+        ->assertOk()
+        ->assertSeeText($matchingPatient)
+        ->assertDontSeeText($otherPatient);
+})->with([
+    'at risk' => ['Berisiko', 'Siti Rahmawati', 'Andi Pratama'],
+    'not at risk' => ['Tidak Berisiko', 'Andi Pratama', 'Siti Rahmawati'],
+]);

@@ -24,10 +24,7 @@
     '[font-family:DM_Sans,Figtree,system-ui,sans-serif]' => $isUserPage,
     'font-sans' => ! $isUserPage,
 ])>
-    <header @class([
-        'border-b border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900',
-        'border-t-[3px] border-t-blue-200' => ! $isUserPage,
-    ])>
+    <header class="border-b border-slate-200 bg-white shadow-sm dark:border-slate-700 dark:bg-slate-900">
         <div @class([
             'mx-auto grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-1 px-3 py-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-0 md:px-8 md:py-3',
             'max-w-[1320px] md:min-h-[72px] lg:px-9' => $isUserPage,

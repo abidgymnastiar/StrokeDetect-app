@@ -44,11 +44,9 @@
                 <tbody class="divide-y divide-zinc-200 dark:divide-zinc-800">
                     @forelse ($predictions as $prediction)
                         @php
-                            $resultColor = match ($prediction['result']) {
-                                'Risiko Rendah' => 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300',
-                                'Risiko Sedang' => 'bg-amber-50 text-amber-700 dark:bg-amber-950 dark:text-amber-300',
-                                default => 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300',
-                            };
+                            $resultColor = $prediction['result'] === 'Tidak Berisiko'
+                                ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300'
+                                : 'bg-red-50 text-red-700 dark:bg-red-950 dark:text-red-300';
                         @endphp
                         <tr class="hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                             <th scope="row" class="whitespace-nowrap px-3.5 py-3 font-medium">{{ $prediction['id'] }}</th>

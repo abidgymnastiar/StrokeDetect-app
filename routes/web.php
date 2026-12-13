@@ -25,22 +25,28 @@ Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
     $reports = [
-        'RPT-2026-001' => ['id' => 'RPT-2026-001', 'title' => 'Ringkasan Prediksi Stroke', 'period' => 'Juni 2026', 'summary' => '12 prediksi tercatat: 5 risiko rendah, 4 risiko sedang, dan 3 risiko tinggi.', 'created_at' => '2026-06-30'],
-        'RPT-2026-002' => ['id' => 'RPT-2026-002', 'title' => 'Distribusi Tingkat Risiko', 'period' => 'Mei 2026', 'summary' => 'Dari 18 prediksi, 8 risiko rendah, 6 risiko sedang, dan 4 risiko tinggi.', 'created_at' => '2026-06-01'],
+        'RPT-2026-001' => ['id' => 'RPT-2026-001', 'title' => 'Ringkasan Prediksi Stroke', 'period' => 'Juni 2026', 'summary' => 'Dari 12 prediksi, 7 masuk kategori Berisiko dan 5 masuk kategori Tidak Berisiko.', 'created_at' => '2026-06-30'],
+        'RPT-2026-002' => ['id' => 'RPT-2026-002', 'title' => 'Distribusi Tingkat Risiko', 'period' => 'Mei 2026', 'summary' => 'Dari 18 prediksi, 10 masuk kategori Berisiko dan 8 masuk kategori Tidak Berisiko.', 'created_at' => '2026-06-01'],
         'RPT-2026-003' => ['id' => 'RPT-2026-003', 'title' => 'Evaluasi Model C4.5', 'period' => 'Kuartal II 2026', 'summary' => 'Akurasi model pada data evaluasi contoh adalah 87,5 persen.', 'created_at' => '2026-06-30'],
     ];
 
     Route::view('/dashboard', 'admin.overview.dashboard')->name('dashboard');
     Route::get('/predictions', function (Request $request) {
         $predictions = collect([
-            ['id' => 'PRD-2026-001', 'patient' => 'Andi Pratama', 'result' => 'Risiko Rendah', 'confidence' => 92, 'created_at' => '2026-06-18 09:15'],
-            ['id' => 'PRD-2026-002', 'patient' => 'Siti Rahmawati', 'result' => 'Risiko Sedang', 'confidence' => 78, 'created_at' => '2026-06-18 10:42'],
-            ['id' => 'PRD-2026-003', 'patient' => 'Budi Santoso', 'result' => 'Risiko Tinggi', 'confidence' => 86, 'created_at' => '2026-06-18 13:08'],
+            ['id' => 'PRD-2026-001', 'patient' => 'Andi Pratama', 'result' => 'Tidak Berisiko', 'confidence' => 92, 'created_at' => '2026-06-18 09:15'],
+            ['id' => 'PRD-2026-002', 'patient' => 'Siti Rahmawati', 'result' => 'Berisiko', 'confidence' => 78, 'created_at' => '2026-06-18 10:42'],
+            ['id' => 'PRD-2026-003', 'patient' => 'Budi Santoso', 'result' => 'Berisiko', 'confidence' => 86, 'created_at' => '2026-06-18 13:08'],
         ]);
         $search = $request->string('q', strict: true)->trim()->limit(255, '')->toString();
 
         if ($search !== '') {
-            $predictions = $predictions->filter(fn (array $prediction): bool => str_contains(strtolower(implode(' ', [$prediction['id'], $prediction['patient'], $prediction['result']])), strtolower($search)))->values();
+            $searchTerm = strtolower($search);
+            $isCategorySearch = in_array($searchTerm, ['berisiko', 'tidak berisiko'], true);
+
+            $predictions = $predictions->filter(fn (array $prediction): bool => $isCategorySearch
+                ? strtolower($prediction['result']) === $searchTerm
+                : str_contains(strtolower(implode(' ', [$prediction['id'], $prediction['patient'], $prediction['result']])), $searchTerm)
+            )->values();
         }
 
         return view('admin.app.prediction-history.index', compact('predictions', 'search'));
