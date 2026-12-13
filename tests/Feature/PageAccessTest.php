@@ -68,6 +68,7 @@ test('history opens the selected detail on its page', function () {
         ->assertOk()
         ->assertSeeText('Menampilkan 6–10 dari 12 data')
         ->assertSee('<dialog id="detail-riwayat"', false)
+        ->assertSee('style="--confidence: 86.3%"', false)
         ->assertSeeTextInOrder(['Detail Hasil Prediksi', 'Berisiko', '86,3%', '67 tahun', 'Penyakit jantung', 'Ya', 'CON-007'])
         ->assertDontSeeText(['CON-003', 'Cetak Hasil', 'Terapkan']);
 });
