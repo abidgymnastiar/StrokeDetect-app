@@ -27,7 +27,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:acc
     $reports = [
         'RPT-2026-001' => ['id' => 'RPT-2026-001', 'title' => 'Ringkasan Prediksi Stroke', 'period' => 'Juni 2026', 'summary' => '12 prediksi tercatat: 5 risiko rendah, 4 risiko sedang, dan 3 risiko tinggi.', 'created_at' => '2026-06-30'],
         'RPT-2026-002' => ['id' => 'RPT-2026-002', 'title' => 'Distribusi Tingkat Risiko', 'period' => 'Mei 2026', 'summary' => 'Dari 18 prediksi, 8 risiko rendah, 6 risiko sedang, dan 4 risiko tinggi.', 'created_at' => '2026-06-01'],
-        'RPT-2026-003' => ['id' => 'RPT-2026-003', 'title' => 'Evaluasi Model C4.5', 'period' => 'Kuartal II 2026', 'summary' => 'Akurasi model pada data evaluasi dummy adalah 87,5 persen.', 'created_at' => '2026-06-30'],
+        'RPT-2026-003' => ['id' => 'RPT-2026-003', 'title' => 'Evaluasi Model C4.5', 'period' => 'Kuartal II 2026', 'summary' => 'Akurasi model pada data evaluasi contoh adalah 87,5 persen.', 'created_at' => '2026-06-30'],
     ];
 
     Route::view('/dashboard', 'admin.overview.dashboard')->name('dashboard');

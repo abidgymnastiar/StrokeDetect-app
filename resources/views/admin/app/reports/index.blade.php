@@ -1,16 +1,18 @@
 <x-app-layout>
+    <x-slot:title>Laporan</x-slot:title>
+
     <x-slot name="header">
-        <h1 class="text-lg font-bold">Reports</h1>
+        <h1 class="text-lg font-bold">Laporan</h1>
         <nav aria-label="Jejak navigasi" class="hidden items-center gap-3 text-sm font-medium text-zinc-600 sm:flex dark:text-zinc-400">
             <span>StrokeDetect</span>
             <x-icon name="chevron-right" class="size-4" />
             <a href="{{ route('admin.dashboard') }}" class="hover:underline">Admin</a>
             <x-icon name="chevron-right" class="size-4" />
-            <span aria-current="page">Reports</span>
+            <span aria-current="page">Laporan</span>
         </nav>
     </x-slot>
 
-    <x-tables.data-table heading="Reports List" description="Ringkasan laporan sistem StrokeDetect." :summary="count($reports).' laporan'" labelled-by="reports-heading" :footer="'Menampilkan '.count($reports).' dari 3 data dummy.'">
+    <x-tables.data-table heading="Daftar Laporan" description="Ringkasan laporan sistem StrokeDetect." :summary="count($reports).' laporan'" labelled-by="reports-heading" :footer="'Menampilkan '.count($reports).' dari 3 data contoh.'">
         <x-slot:toolbar>
             <form method="GET" action="{{ route('admin.reports.index') }}" role="search"
                 class="flex flex-wrap items-center gap-2 border-y border-zinc-200 px-4 py-3 sm:px-5 dark:border-zinc-800">
@@ -24,7 +26,7 @@
                         class="h-8 w-full rounded border-zinc-200 bg-transparent ps-9 text-[13px] placeholder:text-zinc-400 focus:border-blue-500 focus:ring-blue-500 dark:border-zinc-700">
                 </div>
                 @if ($search !== '')
-                    <a href="{{ route('admin.reports.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Reset</a>
+                    <a href="{{ route('admin.reports.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Hapus pencarian</a>
                 @endif
             </form>
         </x-slot:toolbar>
@@ -49,7 +51,7 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center justify-end gap-1">
                                 <x-buttons.icon-link :href="route('admin.reports.show', $report['id'])" icon="eye" :label="'Detail '.$report['title']" />
-                                <button type="button" aria-label="Download PDF {{ $report['title'] }}" title="Download PDF (belum tersedia)" disabled class="grid size-8 cursor-not-allowed place-items-center rounded bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">
+                                <button type="button" aria-label="Unduh PDF {{ $report['title'] }}" title="Unduh PDF (belum tersedia)" disabled class="grid size-8 cursor-not-allowed place-items-center rounded bg-zinc-100 text-zinc-400 dark:bg-zinc-800 dark:text-zinc-500">
                                     <x-icon name="download" class="size-4" />
                                 </button>
                             </div>

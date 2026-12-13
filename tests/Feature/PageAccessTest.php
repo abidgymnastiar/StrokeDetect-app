@@ -22,7 +22,7 @@ test('signed in users see their account menu on the public homepage', function (
     $this->actingAs($user)->get(route('public.home'))
         ->assertOk()
         ->assertSeeText($user->name)
-        ->assertDontSeeText('Dashboard');
+        ->assertDontSeeText('Dasbor');
 });
 
 test('signed in users can open the protected menus', function (string $routeName, string $heading) {

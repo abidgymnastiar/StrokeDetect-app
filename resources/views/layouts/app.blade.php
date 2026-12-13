@@ -6,7 +6,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <link rel="icon" type="image/png" href="{{ asset('image/logo/strokedetect-icon.png') }}">
 
-        <title>{{ config('app.name', 'Laravel') }}</title>
+        <title>{{ isset($title) ? $title.' · ' : '' }}StrokeDetect</title>
 
         <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">

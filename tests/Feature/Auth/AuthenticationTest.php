@@ -2,10 +2,11 @@
 
 use App\Models\User;
 
-test('login screen can be rendered', function () {
-    $response = $this->get('/login');
-
-    $response->assertStatus(200);
+test('the login screen is rendered in Indonesian', function () {
+    $this->get(route('login'))
+        ->assertOk()
+        ->assertSee('lang="id"', false)
+        ->assertSeeText('Tetap masuk');
 });
 
 test('users who sign in directly are sent to the public homepage', function () {
@@ -43,7 +44,7 @@ test('users can not authenticate with invalid password', function () {
     $this->post('/login', [
         'email' => $user->email,
         'password' => 'wrong-password',
-    ]);
+    ])->assertSessionHasErrors(['email' => 'Alamat surel atau kata sandi salah.']);
 
     $this->assertGuest();
 });

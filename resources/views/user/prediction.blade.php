@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'StrokeDetect — Prediction')
+@section('title', 'StrokeDetect — Prediksi')
 
 @section('content')
     @php
@@ -143,7 +143,7 @@
                     </section>
 
                     <div x-data="{ previewMessage: '' }" class="mt-6 text-center">
-                        <button type="button" x-on:click="previewMessage = 'Anda sedang mencoba tampilan Prediction. Analisis risiko akan tersedia setelah fitur prediksi terhubung.'"
+                        <button type="button" x-on:click="previewMessage = 'Anda sedang mencoba halaman prediksi. Analisis risiko akan tersedia setelah fitur prediksi terhubung.'"
                             class="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded bg-[#216fe4] px-4 py-2.5 font-medium text-white hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600">
                             <x-icon name="scan-line" class="size-5" />
                             Analisis Risiko Stroke
@@ -166,7 +166,7 @@
                         <h2 id="about-prediction-title" class="text-sm font-semibold">Tentang Deteksi Stroke</h2>
                     </header>
                     <p class="text-sm leading-relaxed text-zinc-500 dark:text-slate-300">
-                        StrokeDetect dirancang untuk menganalisis faktor risiko dan gejala yang Anda masukkan dengan metode data mining
+                        StrokeDetect dirancang untuk menganalisis faktor risiko dan gejala yang Anda masukkan dengan metode penambangan data
                         <span class="font-medium text-blue-600 dark:text-blue-300">C4.5</span> untuk memperkirakan kemungkinan terjadinya stroke.
                     </p>
                 </section>

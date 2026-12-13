@@ -1,6 +1,6 @@
 @extends('layouts.public')
 
-@section('title', 'StrokeDetect — History')
+@section('title', 'StrokeDetect — Riwayat')
 
 @section('content')
     <div class="mx-auto flex max-w-[1320px] flex-col gap-8 px-5 pb-16 pt-12 md:px-8 lg:px-9 lg:pb-24 lg:pt-[82px]">

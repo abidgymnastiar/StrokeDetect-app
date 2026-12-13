@@ -1,9 +1,14 @@
-<!DOCTYPE html>
 @php
     $isRegisterPage = request()->routeIs('register');
     $authIllustration = $isRegisterPage ? 'image/global/register.png' : 'image/global/login.png';
-    $authHeading = $isRegisterPage ? 'Create Account' : 'Welcome Back!';
-    $authSubtitle = $isRegisterPage ? 'Create an account to get started.' : 'Sign in to continue to StrokeDetect.';
+    $authHeading = match (request()->route()?->getName()) {
+        'register' => 'Buat Akun',
+        'password.request' => 'Lupa Kata Sandi',
+        'password.reset' => 'Atur Ulang Kata Sandi',
+        'password.confirm' => 'Konfirmasi Kata Sandi',
+        'verification.notice' => 'Verifikasi Surel',
+        default => 'Masuk',
+    };
 @endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
@@ -41,15 +46,19 @@
                         </a>
                         <div class="mb-7 text-center">
                             <h1 id="auth-heading" class="text-3xl font-bold tracking-tight text-slate-900">{{ $authHeading }}</h1>
-                            <p class="mt-2 text-sm text-slate-500">{{ $authSubtitle }}</p>
+                            @if (request()->routeIs('register', 'login'))
+                                <p class="mt-2 text-sm text-slate-500">
+                                    {{ $isRegisterPage ? 'Buat akun untuk mulai menggunakan StrokeDetect.' : 'Masuk untuk melanjutkan ke StrokeDetect.' }}
+                                </p>
+                            @endif
                         </div>
                         {{ $slot }}
                         <p class="mt-7 text-center text-sm text-slate-500">
-                            {{ $isRegisterPage ? 'Already have an account?' : "Don't have an account?" }}
+                            {{ $isRegisterPage ? 'Sudah punya akun?' : 'Belum punya akun?' }}
                             @if ($isRegisterPage)
-                                <a href="{{ route('login') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Log in</a>
+                                <a href="{{ route('login') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Masuk</a>
                             @else
-                                <a href="{{ route('register') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Register</a>
+                                <a href="{{ route('register') }}" class="ms-1 font-semibold text-blue-700 hover:text-blue-800 hover:underline">Daftar</a>
                             @endif
                         </p>
                     </div>

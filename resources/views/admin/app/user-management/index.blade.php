@@ -1,12 +1,14 @@
 <x-app-layout>
+    <x-slot:title>Kelola Pengguna</x-slot:title>
+
     <x-slot name="header">
-        <h1 class="text-lg font-bold">Users</h1>
+        <h1 class="text-lg font-bold">Pengguna</h1>
         <nav aria-label="Jejak navigasi" class="hidden items-center gap-3 text-sm font-medium text-zinc-600 sm:flex dark:text-zinc-400">
             <span>StrokeDetect</span>
             <x-icon name="chevron-right" class="size-4" />
             <a href="{{ route('admin.dashboard') }}" class="hover:underline">Admin</a>
             <x-icon name="chevron-right" class="size-4" />
-            <span aria-current="page">Users</span>
+            <span aria-current="page">Pengguna</span>
         </nav>
     </x-slot>
 
@@ -16,11 +18,11 @@
         </p>
     @endif
 
-    <x-tables.data-table heading="Users List" labelled-by="users-heading" x-data>
+    <x-tables.data-table heading="Daftar Pengguna" labelled-by="users-heading" x-data>
         <x-slot:actions>
             <a href="{{ route('admin.users.create', $search !== '' ? ['q' => $search] : []) }}"
                 aria-haspopup="dialog" @click.prevent="$refs.createUserDialog.showModal()" class="inline-flex items-center gap-3 rounded bg-blue-600 px-4 py-1.5 text-[13px] font-medium text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500">
-                <x-icon name="plus" class="size-4" /> Add user
+                <x-icon name="plus" class="size-4" /> Tambah pengguna
             </a>
         </x-slot:actions>
 
@@ -33,11 +35,11 @@
                     class="absolute inset-y-0 start-0 grid w-9 place-items-center rounded-s text-zinc-500 hover:text-blue-600 dark:text-zinc-400">
                     <x-icon name="search" class="size-4" />
                 </button>
-                <input id="user-search" type="search" name="q" value="{{ $search }}" placeholder="Cari nama / email" maxlength="255"
+                <input id="user-search" type="search" name="q" value="{{ $search }}" placeholder="Cari nama atau surel" maxlength="255"
                     class="h-8 w-full rounded border-zinc-200 bg-transparent ps-9 text-[13px] placeholder:text-zinc-400 focus:border-blue-500 focus:ring-blue-500 dark:border-zinc-700">
             </div>
             @if ($search !== '')
-                <a href="{{ route('admin.users.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Reset</a>
+                <a href="{{ route('admin.users.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Hapus pencarian</a>
             @endif
         </form>
         </x-slot:toolbar>
@@ -46,7 +48,7 @@
                 <thead class="border-b border-zinc-200 font-semibold text-zinc-500 dark:border-zinc-800 dark:text-zinc-300">
                     <tr>
                         <th scope="col" class="w-1/5 px-3.5 py-3">Nama</th>
-                        <th scope="col" class="w-[36%] px-3.5 py-3">Email</th>
+                        <th scope="col" class="w-[36%] px-3.5 py-3">Alamat surel</th>
                         <th scope="col" class="px-4 py-3">Dibuat</th>
                         <th scope="col" class="px-4 py-3 text-right sm:px-5">Aksi</th>
                     </tr>

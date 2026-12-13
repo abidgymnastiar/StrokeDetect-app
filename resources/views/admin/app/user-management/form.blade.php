@@ -4,6 +4,8 @@
 @endphp
 
 <x-app-layout>
+    <x-slot:title>{{ $heading }}</x-slot:title>
+
     <x-slot name="header">
         <h1 class="text-2xl font-bold tracking-tight">{{ $heading }}</h1>
         <a href="{{ route('admin.users.index') }}" class="text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400">Kembali ke daftar</a>
@@ -14,7 +16,7 @@
             <dl class="grid gap-4 text-sm sm:grid-cols-[8rem_minmax(0,1fr)]">
                 <dt class="font-semibold">Nama</dt>
                 <dd class="break-all">{{ $user->name }}</dd>
-                <dt class="font-semibold">Email</dt>
+                <dt class="font-semibold">Alamat surel</dt>
                 <dd class="break-all">{{ $user->email }}</dd>
                 <dt class="font-semibold">Dibuat</dt>
                 <dd>{{ $user->created_at?->locale('id')->translatedFormat('d M Y') ?? '—' }}</dd>
@@ -32,7 +34,7 @@
                 </div>
 
                 <div>
-                    <x-input-label for="email" value="Email" />
+                    <x-input-label for="email" value="Alamat surel" />
                     <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $user->email)" required maxlength="255" />
                     <x-input-error :messages="$errors->get('email')" class="mt-2" />
                 </div>

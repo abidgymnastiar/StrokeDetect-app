@@ -5,16 +5,16 @@
 
     @php
         $menu = [
-            'Overview' => [
-                ['label' => 'Dashboard', 'icon' => 'monitor-dot', 'route' => 'admin.dashboard'],
+            'Ringkasan' => [
+                ['label' => 'Dasbor', 'icon' => 'monitor-dot', 'route' => 'admin.dashboard'],
             ],
-            'App' => [
-                ['label' => 'User Management', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
-                ['label' => 'Prediction History', 'icon' => 'activity', 'route' => 'admin.predictions.index'],
-                ['label' => 'Reports', 'icon' => 'file-text', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*'],
+            'Aplikasi' => [
+                ['label' => 'Kelola Pengguna', 'icon' => 'contact', 'route' => 'admin.users.index', 'active' => 'admin.users.*'],
+                ['label' => 'Riwayat Prediksi', 'icon' => 'activity', 'route' => 'admin.predictions.index'],
+                ['label' => 'Laporan', 'icon' => 'file-text', 'route' => 'admin.reports.index', 'active' => 'admin.reports.*'],
             ],
-            'Model Management' => [
-                ['label' => 'C4.5 Model', 'icon' => 'git-branch'],
+            'Pengelolaan Model' => [
+                ['label' => 'Model C4.5', 'icon' => 'git-branch'],
             ],
         ];
     @endphp

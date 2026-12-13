@@ -37,7 +37,11 @@ test('admins can search regular accounts by name or email', function () {
 
 test('admins can add view edit and remove regular accounts', function () {
     $this->actingAs($this->admin);
-    $this->get(route('admin.users.create'))->assertOk()->assertViewIs('admin.users')->assertSee('x-init="$el.showModal()"', false);
+    $this->get(route('admin.users.create'))
+        ->assertOk()
+        ->assertViewIs('admin.app.user-management.index')
+        ->assertSeeText('Tambah pengguna')
+        ->assertSee('x-init="$el.showModal()"', false);
 
     $this->post(route('admin.users.store'), [
         'name' => 'Melati',
@@ -93,7 +97,7 @@ test('failed user creation returns to the filtered list with modal validation er
             'password' => 'short',
         ])
         ->assertRedirect($list)
-        ->assertSessionHasErrorsIn('createUser', ['password'])
+        ->assertSessionHasErrorsIn('createUser', ['password' => 'Kata sandi minimal 6 karakter.'])
         ->assertSessionHasInput('name', 'Melati')
         ->assertSessionMissing('_old_input.password');
 });

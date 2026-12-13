@@ -3,8 +3,8 @@
     $isUserPage = request()->routeIs('user.prediction', 'user.history');
     $navigationItems = [
         ['Beranda', 'house', route('public.home'), request()->routeIs('public.home')],
-        ['Prediction', 'clipboard-plus', route('user.prediction'), request()->routeIs('user.prediction')],
-        ['History', 'history', route('user.history'), request()->routeIs('user.history')],
+        ['Prediksi', 'clipboard-plus', route('user.prediction'), request()->routeIs('user.prediction')],
+        ['Riwayat', 'history', route('user.history'), request()->routeIs('user.history')],
     ];
 @endphp
 <html lang="id">
@@ -73,7 +73,7 @@
 
                         <x-slot name="content">
                             @can('access-admin')
-                                <x-dropdown-link :href="route('admin.dashboard')">Dashboard Admin</x-dropdown-link>
+                                <x-dropdown-link :href="route('admin.dashboard')">Dasbor Admin</x-dropdown-link>
                             @endcan
                             <x-dropdown-link :href="route('profile.edit')">Profil</x-dropdown-link>
                             <form method="POST" action="{{ route('logout') }}">
@@ -87,7 +87,7 @@
                 </div>
             @else
                 <a href="{{ route('login') }}" class="inline-flex items-center gap-2 justify-self-end rounded bg-[#2169e8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
-                    Sign In
+                    Masuk
                     <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5m-4-12 4 4-4 4m4-4H3"/></svg>
                 </a>
             @endauth
@@ -99,7 +99,7 @@
     </main>
 
     <footer class="border-t border-blue-100 bg-[#edf2fa] px-5 py-6 text-center text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-300">
-        <p>© {{ now()->year }} StrokeDetect. All rights reserved.</p>
+        <p>© {{ now()->year }} StrokeDetect. Hak cipta dilindungi.</p>
     </footer>
 </body>
 </html>

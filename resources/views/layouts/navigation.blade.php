@@ -16,10 +16,10 @@
                         Beranda
                     </x-nav-link>
                     <x-nav-link :href="route('user.prediction')" :active="request()->routeIs('user.prediction')">
-                        Prediction
+                        Prediksi
                     </x-nav-link>
                     <x-nav-link :href="route('user.history')" :active="request()->routeIs('user.history')">
-                        History
+                        Riwayat
                     </x-nav-link>
                 </div>
             </div>
@@ -77,10 +77,10 @@
                 Beranda
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('user.prediction')" :active="request()->routeIs('user.prediction')">
-                Prediction
+                Prediksi
             </x-responsive-nav-link>
             <x-responsive-nav-link :href="route('user.history')" :active="request()->routeIs('user.history')">
-                History
+                Riwayat
             </x-responsive-nav-link>
         </div>
 

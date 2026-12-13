@@ -1,16 +1,18 @@
 <x-app-layout>
+    <x-slot:title>Riwayat Prediksi</x-slot:title>
+
     <x-slot name="header">
-        <h1 class="text-lg font-bold">Prediction History</h1>
+        <h1 class="text-lg font-bold">Riwayat Prediksi</h1>
         <nav aria-label="Jejak navigasi" class="hidden items-center gap-3 text-sm font-medium text-zinc-600 sm:flex dark:text-zinc-400">
             <span>StrokeDetect</span>
             <x-icon name="chevron-right" class="size-4" />
             <a href="{{ route('admin.dashboard') }}" class="hover:underline">Admin</a>
             <x-icon name="chevron-right" class="size-4" />
-            <span aria-current="page">Prediction History</span>
+            <span aria-current="page">Riwayat Prediksi</span>
         </nav>
     </x-slot>
 
-    <x-tables.data-table heading="Prediction History List" description="Daftar hasil prediksi stroke yang telah dilakukan." :summary="count($predictions).' prediksi'" labelled-by="predictions-heading" :footer="'Menampilkan '.count($predictions).' dari 3 data dummy.'">
+    <x-tables.data-table heading="Daftar Riwayat Prediksi" description="Daftar hasil prediksi stroke yang telah dilakukan." :summary="count($predictions).' prediksi'" labelled-by="predictions-heading" :footer="'Menampilkan '.count($predictions).' dari 3 data contoh.'">
         <x-slot:toolbar>
             <form method="GET" action="{{ route('admin.predictions.index') }}" role="search"
                 class="flex flex-wrap items-center gap-2 border-y border-zinc-200 px-4 py-3 sm:px-5 dark:border-zinc-800">
@@ -24,7 +26,7 @@
                         class="h-8 w-full rounded border-zinc-200 bg-transparent ps-9 text-[13px] placeholder:text-zinc-400 focus:border-blue-500 focus:ring-blue-500 dark:border-zinc-700">
                 </div>
                 @if ($search !== '')
-                    <a href="{{ route('admin.predictions.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Reset</a>
+                    <a href="{{ route('admin.predictions.index') }}" class="px-2 text-sm text-zinc-600 hover:underline dark:text-zinc-300">Hapus pencarian</a>
                 @endif
             </form>
         </x-slot:toolbar>
