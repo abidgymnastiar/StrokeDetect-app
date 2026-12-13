@@ -11,21 +11,10 @@
         ];
     @endphp
 
-    <div class="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 pb-16 pt-6 md:px-8 lg:px-9 lg:pb-24">
-        <header class="relative isolate overflow-hidden rounded-3xl border border-blue-100 bg-gradient-to-r from-blue-50 to-blue-100 px-6 py-10 sm:px-9 sm:py-14 lg:px-12 dark:border-blue-900 dark:from-slate-900 dark:to-blue-950">
-            <img src="{{ asset('image/global/login.png') }}" alt="" width="1024" height="1024"
-                class="absolute -right-4 -top-12 -z-10 hidden w-[min(42%,24rem)] opacity-70 md:block dark:opacity-40">
-            <div class="flex max-w-lg flex-col items-start gap-4">
-                <span class="inline-flex items-center gap-2 rounded-full bg-blue-100 px-3 py-1.5 text-xs font-semibold text-blue-700 dark:bg-blue-900 dark:text-blue-100">
-                    <x-icon name="history" class="size-4" />
-                    Riwayat Prediksi
-                </span>
-                <h1 class="text-3xl font-bold leading-tight sm:text-4xl">Riwayat Data Prediksi</h1>
-                <p class="max-w-sm text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-300">
-                    Tinjau hasil prediksi dan lihat detail setiap pemeriksaan.
-                </p>
-            </div>
-        </header>
+    <div id="riwayat-pemeriksaan" class="mx-auto flex max-w-[1320px] flex-col gap-6 px-5 pb-16 pt-6 md:px-8 lg:px-9 lg:pb-24">
+        <x-prediction-page-heading label="Riwayat Prediksi" heading="Riwayat Data Prediksi" icon="history">
+            Tinjau hasil prediksi dan lihat detail setiap pemeriksaan.
+        </x-prediction-page-heading>
 
         <dl aria-label="Ringkasan hasil prediksi" class="grid grid-cols-1 gap-3 sm:grid-cols-3 md:gap-5">
             @foreach ($statistics as [$label, $count, $icon, $color])
@@ -43,30 +32,28 @@
 
         <x-tables.data-table id="daftar-riwayat" class="scroll-mt-4" heading="Daftar Riwayat" description="Data contoh untuk pratinjau riwayat." labelled-by="user-history-heading">
             <x-slot:toolbar>
-                <form method="GET" action="{{ route('user.history') }}#daftar-riwayat" class="grid items-end gap-3 px-4 pb-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)_auto] sm:px-5">
-                    <label class="flex flex-col gap-1.5 text-sm font-medium">
+                <form method="GET" action="{{ route('user.history') }}#daftar-riwayat" x-data class="flex flex-col gap-3 px-4 pb-4 sm:flex-row sm:items-end sm:px-5">
+                    <label class="flex flex-col gap-1.5 text-sm font-medium sm:w-56 sm:shrink-0">
                         Rentang waktu
-                        <select name="month" class="w-full rounded-lg border-zinc-300 bg-white text-sm focus:border-blue-500 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900">
+                        <select name="month" x-on:change="$el.form.requestSubmit()" class="w-full rounded-lg border-zinc-300 bg-white text-sm focus:border-blue-500 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900">
                             <option value="">Semua waktu</option>
                             @foreach ($months as $value => $label)
                                 <option value="{{ $value }}" @selected($month === $value)>{{ $label }}</option>
                             @endforeach
                         </select>
                     </label>
-                    <label class="flex min-w-0 flex-col gap-1.5 text-sm font-medium">
+                    <label class="flex min-w-0 flex-col gap-1.5 text-sm font-medium sm:flex-1">
                         Cari riwayat
                         <span class="relative">
                             <x-icon name="search" class="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-zinc-500" />
                             <input type="search" name="q" value="{{ $search }}" maxlength="100" placeholder="ID, hasil, atau faktor risiko"
+                                x-on:keydown.enter="if (!$event.isComposing) { $event.preventDefault(); $el.form.requestSubmit(); }"
                                 class="w-full rounded-lg border-zinc-300 bg-white pl-9 text-sm focus:border-blue-500 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900">
                         </span>
                     </label>
-                    <div class="flex items-center gap-3">
-                        <button type="submit" class="min-h-[38px] rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Terapkan</button>
-                        @if ($filters)
-                            <a href="{{ route('user.history') }}#daftar-riwayat" class="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">Hapus filter</a>
-                        @endif
-                    </div>
+                    @if ($filters)
+                        <a href="{{ route('user.history') }}#daftar-riwayat" class="inline-flex min-h-[38px] shrink-0 items-center text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">Hapus filter</a>
+                    @endif
                 </form>
             </x-slot:toolbar>
 
@@ -154,60 +141,9 @@
             @endif
         </x-tables.data-table>
 
-        @if ($selected)
-            @php($isAtRisk = $selected['result'] === 'Berisiko')
-            <section id="detail-riwayat" aria-labelledby="detail-heading" class="scroll-mt-4 rounded-2xl border border-zinc-200 bg-white p-5 shadow-sm sm:p-6 dark:border-slate-700 dark:bg-slate-900">
-                <header class="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-zinc-200 pb-4 dark:border-slate-700">
-                    <h2 id="detail-heading" class="flex items-center gap-2 text-lg font-bold">
-                        <x-icon name="activity" class="text-blue-600 dark:text-blue-300" />
-                        Detail Hasil Prediksi
-                    </h2>
-                    <a href="{{ $predictions->url($predictions->currentPage()) }}" class="text-sm font-medium text-blue-700 hover:underline dark:text-blue-300">Tutup detail</a>
-                </header>
-                <div class="grid gap-5 lg:grid-cols-[minmax(0,.85fr)_minmax(0,1.2fr)_minmax(0,1fr)]">
-                    <div @class([
-                        'flex flex-col items-center justify-center gap-2 rounded-xl p-5 text-center',
-                        'bg-red-50 text-red-800 dark:bg-red-950 dark:text-red-300' => $isAtRisk,
-                        'bg-emerald-50 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300' => ! $isAtRisk,
-                    ])>
-                        <x-icon :name="$isAtRisk ? 'triangle-alert' : 'shield-check'" class="size-8" />
-                        <span class="text-sm">Hasil Prediksi</span>
-                        <strong class="text-xl">{{ $selected['result'] }}</strong>
-                        <span class="text-xs">Data contoh · {{ $selected['id'] }}</span>
-                    </div>
-                    <div class="flex flex-col gap-3 text-sm">
-                        <h3 class="font-semibold">Informasi Pemeriksaan</h3>
-                        <dl class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-2">
-                            <dt class="text-slate-500 dark:text-slate-400">Tanggal</dt>
-                            <dd><time datetime="{{ $selected['date']->toIso8601String() }}">{{ $selected['date']->translatedFormat('d F Y · H:i') }}</time></dd>
-                            <dt class="text-slate-500 dark:text-slate-400">Usia</dt>
-                            <dd>{{ $selected['age'] }} tahun</dd>
-                            <dt class="text-slate-500 dark:text-slate-400">Jenis kelamin</dt>
-                            <dd>{{ $selected['gender'] }}</dd>
-                        </dl>
-                        <div class="border-t border-zinc-200 pt-3 dark:border-slate-700">
-                            <h3 class="font-semibold">Faktor Risiko Utama</h3>
-                            <ul class="mt-2 flex flex-wrap gap-2">
-                                @forelse ($selected['factors'] as $factor)
-                                    <li class="rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-blue-800 dark:bg-blue-950 dark:text-blue-200">{{ $factor }}</li>
-                                @empty
-                                    <li class="text-slate-500 dark:text-slate-400">Tidak ada faktor yang dicatat.</li>
-                                @endforelse
-                            </ul>
-                        </div>
-                    </div>
-                    <div>
-                        <h3 class="text-sm font-semibold">Saran Umum</h3>
-                        <p class="mt-2 rounded-xl bg-blue-50 p-4 text-sm leading-relaxed text-slate-700 dark:bg-blue-950 dark:text-slate-200">
-                            @if ($isAtRisk)
-                                Diskusikan hasil prediksi dengan tenaga kesehatan untuk mendapat panduan sesuai kondisi Anda.
-                            @else
-                                Tetap jaga pola hidup sehat dan periksa kesehatan secara berkala.
-                            @endif
-                        </p>
-                    </div>
-                </div>
-            </section>
-        @endif
     </div>
+
+    @if ($selected)
+        @include('user.history-detail', ['prediction' => $selected, 'closeUrl' => $predictions->url($predictions->currentPage())])
+    @endif
 @endsection

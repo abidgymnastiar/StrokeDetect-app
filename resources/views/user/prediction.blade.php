@@ -33,16 +33,12 @@
         $control = 'block h-[38px] w-full rounded border-zinc-200 bg-white py-0 text-base placeholder:text-zinc-500 focus:border-blue-500 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder:text-slate-400';
     @endphp
 
-    <div class="mx-auto max-w-[1320px] px-5 pb-16 pt-12 md:px-8 lg:px-9 lg:pb-24 lg:pt-[82px]">
-        <header class="mx-auto flex max-w-[42rem] flex-col items-center gap-5 text-center">
-            <span class="rounded-full bg-[#dbe9ff] px-3 py-1 text-xs font-medium text-blue-700 dark:bg-blue-950 dark:text-blue-300">Prediksi</span>
-            <h1 class="text-3xl font-bold leading-tight sm:text-4xl sm:leading-tight">Cek Risiko Stroke Anda Sekarang</h1>
-            <p class="text-base leading-7 text-zinc-500 sm:text-lg dark:text-slate-300">
-                Isi data kesehatan dan gejala yang Anda alami untuk mencoba formulir pemeriksaan risiko stroke.
-            </p>
-        </header>
+    <div class="mx-auto max-w-[1320px] px-5 pb-16 pt-6 md:px-8 lg:px-9 lg:pb-24">
+        <x-prediction-page-heading label="Prediksi" heading="Cek Risiko Stroke Anda Sekarang" icon="clipboard-plus" :centered="true">
+            Isi data kesehatan dan gejala yang Anda alami untuk mencoba formulir pemeriksaan risiko stroke.
+        </x-prediction-page-heading>
 
-        <div class="mt-9 grid items-start gap-6 lg:mt-[50px] lg:grid-cols-[minmax(0,2.06fr)_minmax(0,1fr)]">
+        <div class="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,2.06fr)_minmax(0,1fr)]">
             <section aria-labelledby="risk-factors-title" class="{{ $card }}">
                 <header class="flex items-center gap-3 border-b border-zinc-200 px-4 py-5 sm:px-6 dark:border-slate-700">
                     <span class="{{ $iconTile }} size-10 rounded-xl">

@@ -67,8 +67,9 @@ test('history opens the selected detail on its page', function () {
     $this->get(route('user.history', ['page' => 2, 'detail' => 'CON-007']))
         ->assertOk()
         ->assertSeeText('Menampilkan 6–10 dari 12 data')
-        ->assertSeeTextInOrder(['Detail Hasil Prediksi', 'Berisiko', 'CON-007', '67 tahun', 'Penyakit jantung'])
-        ->assertDontSeeText('CON-003');
+        ->assertSee('<dialog id="detail-riwayat"', false)
+        ->assertSeeTextInOrder(['Detail Hasil Prediksi', 'Berisiko', '86,3%', '67 tahun', 'Penyakit jantung', 'Ya', 'CON-007'])
+        ->assertDontSeeText(['CON-003', 'Cetak Hasil', 'Terapkan']);
 });
 
 test('the prediction form follows the spreadsheet column order', function () {
