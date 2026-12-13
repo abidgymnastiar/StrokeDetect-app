@@ -29,30 +29,34 @@
         'border-t-[3px] border-t-blue-200' => ! $isUserPage,
     ])>
         <div @class([
-            'mx-auto grid grid-cols-[minmax(0,1fr)_auto] items-center gap-y-2 px-5 py-3 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:px-8',
+            'mx-auto grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-1 px-3 py-2 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-x-0 md:px-8 md:py-3',
             'max-w-[1320px] md:min-h-[72px] lg:px-9' => $isUserPage,
             'max-w-7xl md:min-h-[70px]' => ! $isUserPage,
         ])>
-            <a href="{{ route('public.home') }}" class="w-fit rounded focus-visible:outline-blue-600">
-                <img src="{{ asset('image/logo/logo.png') }}" alt="StrokeDetect" width="116" height="45" class="w-[116px] rounded dark:bg-white">
+            <a href="{{ route('public.home') }}" class="grid min-h-10 min-w-10 w-fit place-items-center rounded focus-visible:outline-blue-600">
+                <picture>
+                    <source media="(min-width: 768px)" srcset="{{ asset('image/logo/logo.png') }}" width="116" height="45">
+                    <img src="{{ asset('image/logo/strokedetect-icon.png') }}" alt="StrokeDetect" width="36" height="36"
+                        class="size-9 rounded object-contain md:h-[45px] md:w-[116px] dark:bg-white">
+                </picture>
             </a>
 
             <nav aria-label="Navigasi utama" @class([
-                'col-span-2 row-start-2 flex flex-wrap items-center justify-center gap-1 text-sm font-semibold md:col-span-1 md:row-auto md:gap-2 dark:text-slate-300',
+                'flex min-w-0 items-center justify-center gap-0.5 whitespace-nowrap text-xs font-semibold md:gap-2 md:text-sm dark:text-slate-300',
                 'text-zinc-500' => $isUserPage,
                 'text-slate-600' => ! $isUserPage,
             ])>
                 @foreach ($navigationItems as [$label, $icon, $href, $isCurrent])
                     <a href="{{ $href }}" @if ($isCurrent) aria-current="page" @endif @class([
-                        'relative inline-flex items-center gap-1 rounded-xl px-1 focus-visible:outline-blue-600 sm:gap-2 sm:px-3 md:px-4',
-                        'py-3' => $isUserPage,
-                        'py-2.5' => ! $isUserPage,
+                        'relative inline-flex min-h-10 shrink-0 items-center gap-1 rounded-xl px-1 py-2 focus-visible:outline-blue-600 sm:px-3 md:gap-2 md:px-4',
+                        'md:py-3' => $isUserPage,
+                        'md:py-2.5' => ! $isUserPage,
                         'md:after:absolute md:after:inset-x-3 md:after:h-0.5 md:after:rounded-full md:after:bg-blue-500 dark:bg-blue-950 dark:text-blue-300' => $isCurrent,
                         'bg-[#e8f0ff] text-blue-600 md:after:-bottom-3' => $isCurrent && $isUserPage,
                         'bg-blue-50 text-blue-700 md:after:-bottom-3.5' => $isCurrent && ! $isUserPage,
                         'hover:bg-blue-50 hover:text-blue-700 dark:hover:bg-blue-950 dark:hover:text-blue-300' => ! $isCurrent,
                     ])>
-                        <x-icon :name="$icon" class="size-[18px]" />
+                        <x-icon :name="$icon" class="hidden size-3.5 min-[375px]:block md:size-[18px]" />
                         {{ $label }}
                     </a>
                 @endforeach
@@ -62,16 +66,20 @@
                 <div class="justify-self-end">
                     <x-dropdown align="right" content-classes="bg-white py-1 dark:bg-slate-800">
                         <x-slot name="trigger">
-                            <button type="button" aria-expanded="false" x-bind:aria-expanded="open.toString()" class="inline-flex max-w-[10rem] items-center gap-2 rounded-xl pr-2 text-sm font-semibold hover:text-blue-600 focus-visible:outline-blue-600">
-                                <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-[#e8f0ff] text-blue-600 dark:bg-blue-950 dark:text-blue-300">
-                                    <x-icon name="user-round" />
+                            <button type="button" aria-label="Menu akun {{ auth()->user()->name }}" aria-expanded="false" x-bind:aria-expanded="open.toString()"
+                                class="inline-flex min-h-10 min-w-10 max-w-[10rem] items-center justify-center rounded-xl text-xs font-semibold hover:text-blue-600 focus-visible:outline-blue-600 md:gap-2 md:pr-2 md:text-sm">
+                                <span class="grid size-8 shrink-0 place-items-center rounded-xl bg-[#e8f0ff] text-blue-600 md:size-10 dark:bg-blue-950 dark:text-blue-300">
+                                    <x-icon name="user-round" class="size-4 md:size-[18px]" />
                                 </span>
-                                <span class="truncate">{{ auth()->user()->name }}</span>
-                                <x-icon name="chevron-down" class="size-3.5" />
+                                <span class="hidden truncate md:block">{{ auth()->user()->name }}</span>
+                                <x-icon name="chevron-down" class="hidden size-3.5 md:block" />
                             </button>
                         </x-slot>
 
                         <x-slot name="content">
+                            <p class="truncate border-b border-slate-200 px-4 py-2 text-sm font-semibold dark:border-slate-700 md:hidden">
+                                {{ auth()->user()->name }}
+                            </p>
                             @can('access-admin')
                                 <x-dropdown-link :href="route('admin.dashboard')">Dasbor Admin</x-dropdown-link>
                             @endcan
@@ -86,9 +94,9 @@
                     </x-dropdown>
                 </div>
             @else
-                <a href="{{ route('login') }}" class="inline-flex items-center gap-2 justify-self-end rounded bg-[#2169e8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                <a href="{{ route('login') }}" class="inline-flex min-h-10 items-center gap-1 justify-self-end rounded bg-[#2169e8] px-2 py-2 text-xs font-semibold text-white hover:bg-blue-700 md:gap-2 md:px-4 md:py-2.5 md:text-sm">
                     Masuk
-                    <svg aria-hidden="true" class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5m-4-12 4 4-4 4m4-4H3"/></svg>
+                    <svg aria-hidden="true" class="hidden size-3.5 min-[375px]:block md:size-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5m-4-12 4 4-4 4m4-4H3"/></svg>
                 </a>
             @endauth
         </div>
