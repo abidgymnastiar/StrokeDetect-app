@@ -13,7 +13,7 @@
                 <p class="max-w-[38rem] text-base leading-relaxed text-slate-600 lg:text-lg dark:text-slate-300">
                     StrokeDetect membantu Anda mengenali faktor risiko stroke melalui data kesehatan dan gejala yang Anda masukkan.
                 </p>
-                <a href="#prediksi" class="mt-2 inline-flex items-center gap-2 rounded bg-[#2169e8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
+                <a href="{{ route('user.prediction') }}" class="mt-2 inline-flex items-center gap-2 rounded bg-[#2169e8] px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700">
                     <span aria-hidden="true" class="text-lg leading-none">→</span>
                     Mulai Sekarang
                 </a>
@@ -60,8 +60,6 @@
                     <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-300">Kenali faktor risiko lebih awal untuk membantu Anda menjaga kesehatan sehari-hari.</p>
                 </article>
             </div>
-            <p id="prediksi" class="mt-5 hidden scroll-mt-6 text-sm text-slate-600 target:block dark:text-slate-300">Fitur prediksi risiko sedang disiapkan.</p>
-            <p id="riwayat" class="mt-5 hidden scroll-mt-6 text-sm text-slate-600 target:block dark:text-slate-300">Fitur riwayat pemeriksaan sedang disiapkan.</p>
         </section>
     </div>
 
@@ -129,7 +127,7 @@
                 <div class="flex flex-col items-start gap-5 lg:gap-6">
                     <h2 id="mulai-deteksi-title" class="text-3xl font-bold leading-snug tracking-tight lg:text-4xl">Mulai Periksa Kesehatan Otak Anda Sekarang Juga</h2>
                     <p class="max-w-xl leading-relaxed text-blue-50 lg:text-lg">Kenali faktor risiko stroke lebih dini bersama StrokeDetect.</p>
-                    <a href="#prediksi" class="inline-flex items-center gap-2 rounded bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50">
+                    <a href="{{ route('user.prediction') }}" class="inline-flex items-center gap-2 rounded bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-blue-50">
                         <span aria-hidden="true">→</span>
                         Mulai Deteksi Sekarang
                     </a>

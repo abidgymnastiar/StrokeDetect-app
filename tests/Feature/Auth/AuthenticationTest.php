@@ -8,7 +8,7 @@ test('login screen can be rendered', function () {
     $response->assertStatus(200);
 });
 
-test('users can authenticate using the login screen', function () {
+test('users who sign in directly are sent to the public homepage', function () {
     $user = User::factory()->create();
 
     $response = $this->post('/login', [
@@ -17,8 +17,25 @@ test('users can authenticate using the login screen', function () {
     ]);
 
     $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response->assertRedirect(route('public.home'));
 });
+
+test('users continue to the selected menu after signing in', function (string $routeName) {
+    $user = User::factory()->create();
+    $destination = route($routeName);
+
+    $this->get($destination)->assertRedirect(route('login'));
+
+    $this->post(route('login'), [
+        'email' => $user->email,
+        'password' => 'password',
+    ])->assertRedirect($destination);
+
+    $this->assertAuthenticatedAs($user);
+})->with([
+    'prediction' => 'user.prediction',
+    'history' => 'user.history',
+]);
 
 test('users can not authenticate with invalid password', function () {
     $user = User::factory()->create();

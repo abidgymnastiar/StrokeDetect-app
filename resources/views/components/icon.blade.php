@@ -49,6 +49,66 @@ SOFTWARE.
 
 <svg {{ $attributes->class(['shrink-0', 'size-[18px]' => ! $attributes->has('class')])->merge(['aria-hidden' => 'true']) }} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
     @switch($name)
+        @case('house')
+            <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
+            <path d="M9 21v-8h6v8" />
+            @break
+        @case('clipboard-plus')
+            <rect x="8" y="2" width="8" height="4" rx="1" />
+            <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2h-2m-4 6v8m-4-4h8" />
+            @break
+        @case('history')
+            <path d="M3 3v5h5m-5 4a9 9 0 1 0 2-5m7 0v5l3 2" />
+            @break
+        @case('user-round')
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+            @break
+        @case('gauge')
+            <path d="m12 14 4-4M3.34 18a10 10 0 1 1 17.32 0" />
+            @break
+        @case('calendar-days')
+            <rect x="3" y="5" width="18" height="16" rx="2" />
+            <path d="M16 3v4M8 3v4m-5 3h18M8 14h.01m4 0h.01m4 0h.01M8 17h.01m4 0h.01m4 0h.01" />
+            @break
+        @case('heart-pulse')
+        @case('heart')
+            <path d="M20.8 4.6a5.4 5.4 0 0 0-7.6 0L12 5.8l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z" />
+            @if ($name === 'heart-pulse')
+                <path d="M2.5 12h5l2-3 3 6 2-3h7" />
+            @endif
+            @break
+        @case('droplet')
+            <path d="M7 12.5c2-2.3 4-4.5 5-9.5 1 5 3 7.2 5 9.5a6 6 0 1 1-10 0Z" />
+            @break
+        @case('cigarette')
+            <path d="M18 12h.01M22 12h.01M7 12v4m11-4v4m4-4v4M2 12h13v4H2zm17-3c0-2-3-2-3-4m6 4c0-3-3-3-3-6" />
+            @break
+        @case('scale')
+            <path d="M12 3v18m-4 0h8M3 6h18M6 6l-4 9a4 4 0 0 0 8 0L6 6Zm12 0-4 9a4 4 0 0 0 8 0l-4-9Z" />
+            @break
+        @case('users-round')
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+            <circle cx="9" cy="7" r="4" />
+            @break
+        @case('info')
+            <circle cx="12" cy="12" r="10" />
+            <path d="M12 11v5m0-8h.01" />
+            @break
+        @case('shield-check')
+            <path d="M12 22c5-2 8-5 8-9V5l-8-3-8 3v8c0 4 3 7 8 9Zm-3-10 2 2 4-4" />
+            @break
+        @case('triangle-alert')
+            <path d="M10.3 4.9 2.7 18a2 2 0 0 0 1.7 3h15.2a2 2 0 0 0 1.7-3L13.7 4.9a2 2 0 0 0-3.4 0Z" />
+            <path d="M12 9v4m0 4h.01" />
+            @break
+        @case('scan-line')
+            <path d="M4 8V6a2 2 0 0 1 2-2h2m8 0h2a2 2 0 0 1 2 2v2m0 8v2a2 2 0 0 1-2 2h-2m-8 0H6a2 2 0 0 1-2-2v-2m4-4h8" />
+            @break
+        @case('brain')
+            <path d="M12 18V5a3 3 0 0 0-5.9-.7 4 4 0 0 0-3 5.8 4 4 0 0 0 1.4 6.8A4 4 0 0 0 12 18Zm0 0a4 4 0 0 0 7.5-1.1 4 4 0 0 0 1.4-6.8 4 4 0 0 0-3-5.8A3 3 0 0 0 12 5v13Z" />
+            <path d="M8 7c0 2 2 3 4 3m4-3c0 2-2 3-4 3m-6 3c2 0 3 2 3 4m9-4c-2 0-3 2-3 4" />
+            @break
         @case('monitor-dot')
             <path d="M12 17v4" />
             <path d="M22 12.307V15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h8.693" />

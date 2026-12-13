@@ -15,8 +15,13 @@ Route::get('/dashboard', function () {
         return redirect()->route('admin.dashboard');
     }
 
-    return view('user.dashboard');
+    return redirect()->route('public.home');
 })->middleware(['auth', 'verified'])->name('dashboard');
+
+Route::middleware(['auth', 'verified'])->name('user.')->group(function () {
+    Route::view('/prediction', 'user.prediction')->name('prediction');
+    Route::view('/history', 'user.history')->name('history');
+});
 
 Route::prefix('admin')->name('admin.')->middleware(['auth', 'verified', 'can:access-admin'])->group(function () {
     $reports = [

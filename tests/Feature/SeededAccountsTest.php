@@ -3,7 +3,7 @@
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 
-test('seeded accounts can log in with their assigned roles after repeated seeding', function (string $email, string $role) {
+test('seeded accounts can log in with their assigned roles after repeated seeding', function (string $email, string $role, string $landingRoute) {
     $this->seed(DatabaseSeeder::class);
     $this->seed(DatabaseSeeder::class);
 
@@ -13,12 +13,12 @@ test('seeded accounts can log in with their assigned roles after repeated seedin
     $this->post('/login', [
         'email' => $email,
         'password' => 'password',
-    ])->assertRedirect(route('dashboard', absolute: false));
+    ])->assertRedirect(route($landingRoute));
 
     $this->assertAuthenticatedAs($user);
 })->with([
-    'user account' => ['test@example.com', 'user'],
-    'admin account' => ['admin@example.com', 'admin'],
+    'user account' => ['test@example.com', 'user', 'public.home'],
+    'admin account' => ['admin@example.com', 'admin', 'admin.dashboard'],
 ]);
 
 test('seeding preserves an existing account with a matching email', function () {
