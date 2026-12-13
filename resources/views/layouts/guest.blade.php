@@ -28,6 +28,24 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="min-h-screen bg-[#eaf3ff] font-sans text-slate-900 antialiased">
+        @if (request()->routeIs('login') && session()->has('login_notice'))
+            <div x-data="{ showNotice: false }" x-init="$nextTick(() => showNotice = true)" x-show="showNotice"
+                x-transition:enter="motion-safe:transition motion-safe:duration-200 ease-out"
+                x-transition:enter-start="motion-safe:translate-x-4 motion-safe:opacity-0"
+                x-transition:enter-end="motion-safe:translate-x-0 motion-safe:opacity-100"
+                style="display: none;"
+                class="fixed inset-x-4 top-4 z-50 flex items-center gap-3 rounded-xl border border-blue-200 bg-white p-3 shadow-lg sm:left-auto sm:right-6 sm:top-6 sm:w-96">
+                <span class="grid size-9 shrink-0 place-items-center rounded-lg bg-blue-50 text-blue-700">
+                    <x-icon name="info" />
+                </span>
+                <p role="alert" class="min-w-0 flex-1 text-sm font-medium text-slate-800">{{ session('login_notice') }}</p>
+                <button type="button" x-on:click="showNotice = false" aria-label="Tutup notifikasi"
+                    class="grid size-9 shrink-0 place-items-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600">
+                    <x-icon name="x" class="size-4" />
+                </button>
+            </div>
+        @endif
+
         <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-6 sm:px-6 lg:py-10">
             <div aria-hidden="true" class="pointer-events-none absolute -left-32 -top-36 size-[28rem] rounded-full bg-blue-200/40 blur-3xl"></div>
             <div aria-hidden="true" class="pointer-events-none absolute -bottom-48 -right-24 size-[32rem] rounded-full bg-sky-200/50 blur-3xl"></div>

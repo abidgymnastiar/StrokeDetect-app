@@ -12,7 +12,19 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        $middleware->redirectGuestsTo(function (Request $request): string {
+            $destination = match ($request->route()?->getName()) {
+                'user.prediction' => 'Prediksi',
+                'user.history' => 'Riwayat',
+                default => null,
+            };
+
+            if ($destination !== null) {
+                $request->session()->flash('login_notice', "Masuk terlebih dahulu untuk membuka halaman {$destination}.");
+            }
+
+            return route('login');
+        });
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
