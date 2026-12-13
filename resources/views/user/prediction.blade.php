@@ -34,7 +34,8 @@
     @endphp
 
     <div class="mx-auto max-w-[1320px] px-5 pb-16 pt-6 md:px-8 lg:px-9 lg:pb-24">
-        <x-prediction-page-heading label="Prediksi" heading="Cek Risiko Stroke Anda Sekarang" icon="clipboard-plus" :centered="true">
+        <x-prediction-page-heading label="Prediksi" icon="clipboard-plus" :centered="true">
+            <x-slot:title>Cek <span class="text-blue-700 dark:text-blue-300">Risiko Stroke</span> Anda Sekarang</x-slot:title>
             Isi data kesehatan dan gejala yang Anda alami untuk mencoba formulir pemeriksaan risiko stroke.
         </x-prediction-page-heading>
 
